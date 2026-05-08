@@ -13,7 +13,7 @@ const ckanBaseUrl = app.node.tryGetContext("ckanBaseUrl") as string;
 const wranglerLayerVersion = app.node.tryGetContext(
   "wranglerLayerVersion",
 ) as string;
-const piiColumns = "station";
+const piiColumns = "";
 const glueDatabaseName = "tdp_curated";
 const ssmPrefix = "/tdp";
 
