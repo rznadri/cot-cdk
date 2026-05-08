@@ -20,7 +20,7 @@ The CDK app deploys four stacks:
 
 ### TdpPipelineStack
 - Ingest Lambda (Python 3.13) — pulls the CSV from Toronto Open Data
-- Transform Lambda (Python 3.11 + AWSSDKPandas layer) — converts CSV to Parquet and registers the Glue table
+- Transform Lambda (Python 3.13 + AWSSDKPandas layer) — converts CSV to Parquet and registers the Glue table
 - S3 event notification on the bucket — fires the transform Lambda when an object lands under `raw/`
 - EventBridge Scheduler — invokes the ingest Lambda once a day (06:00 UTC)
 - IAM roles for both Lambdas
@@ -31,6 +31,7 @@ The CDK app deploys four stacks:
 ### Prerequisites
 - AWS credentials configured (`AWS_ACCESS_KEY_ID` + `AWS_SECRET_ACCESS_KEY` exported, or via `aws configure`)
 - Node.js 20+ and npm
+- The infrastructure is defined with **AWS CDK** in **TypeScript**. The CDK CLI and TypeScript are installed locally by `npm install` (run by `deploy.sh`), so no global install is required.
 
 ### Run
 ```bash
