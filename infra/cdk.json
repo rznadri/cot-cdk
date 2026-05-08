@@ -1,0 +1,32 @@
+{
+  "app": "npx ts-node --prefer-ts-exts bin/app.ts",
+  "watch": {
+    "include": ["**"],
+    "exclude": [
+      "README.md",
+      "cdk*.json",
+      "**/*.d.ts",
+      "**/*.js",
+      "tsconfig.json",
+      "package*.json",
+      "yarn.lock",
+      "node_modules",
+      "test"
+    ]
+  },
+  "context": {
+    "datasetName": "ttc-subway-delay-data",
+    "ckanBaseUrl": "https://ckan0.cf.opendata.inter.prod-toronto.ca/api/3/action",
+    "wranglerLayerVersion": "17",
+    "piiColumns": "",
+    "glueDatabaseName": "tdp_curated",
+    "ssmPrefix": "/tdp",
+    "_bucketName_comment": "Optional override; default = tdp-data-lake-${account}-${region}",
+    "@aws-cdk/aws-iam:minimizePolicies": true,
+    "@aws-cdk/aws-s3:serverAccessLogsUseBucketPolicy": true,
+    "@aws-cdk/aws-lambda:recognizeLayerVersion": true,
+    "@aws-cdk/core:checkSecretUsage": true,
+    "@aws-cdk/aws-ec2:uniqueImdsv2TemplateName": true,
+    "@aws-cdk/core:target-partitions": ["aws"]
+  }
+}
